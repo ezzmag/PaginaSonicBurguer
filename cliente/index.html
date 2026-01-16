@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Cliente - Sonic Burger</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        header {
+            padding: 20px 40px;
+        }
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input[type="number"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        #precio {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        button {
+            background-color: #FF8A00;
+            background: linear-gradient(to right, #FF8A00, #FFA940);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        .payment-details {
+            margin-top: 10px;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        #user-icon {
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        #user-icon:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido, Cliente</h1>
+
+        <div class="card">
+            <h2>Realizar Pedido</h2>
+            <div class="form-group">
+                <label for="producto">¿Qué quieres llevar?</label>
+                <select id="producto">
+                    <option value="perro">Perros Team Sonic</option>
+                    <option value="hamburguesa">Hamburguesa Sonica</option>
+                    <option value="salchipapas">Picada</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" min="100" placeholder="Cantidad (mínimo 100)">
+            </div>
+            <div class="form-group">
+                <p>Precio estimado: <span id="precio">0</span></p>
+            </div>
+            <div class="form-group">
+                <label for="metodoPago">Método de pago:</label>
+                <select id="metodoPago">
+                    <option value="nequi">Nequi</option>
+                    <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                </select>
+            </div>
+
+            <div id="nequiDetails" class="payment-details" style="display: none;">
+                <label for="numeroNequi">Número de Nequi:</label>
+                <input type="text" id="numeroNequi" placeholder="Ej: 3204567890">
+            </div>
+
+            <div id="tarjetaDetails" class="payment-details" style="display: none;">
+                <div class="form-group">
+                    <label for="nombreTitular">Nombre del titular:</label>
+                    <input type="text" id="nombreTitular">
+                </div>
+                <div class="form-group">
+                    <label for="numeroTarjeta">Número de la tarjeta:</label>
+                    <input type="text" id="numeroTarjeta">
+                </div>
+                <div class="form-group">
+                    <label for="fechaVencimiento">Fecha de vencimiento:</label>
+                    <input type="text" id="fechaVencimiento" placeholder="MM/AA">
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV:</label>
+                    <input type="text" id="cvv">
+                </div>
+            </div>
+
+            <button>Confirmar pedido</button>
+        </div>
+
+        <div class="card">
+            <h2>Pedidos Anteriores</h2>
+            <ul>
+                <li>Hamburguesa Sonic - $12000</li>
+                <li>Perro Americano - $8000</li>
+            </ul>
+            <a href="../login.html">Cerrar sesión</a>
+        </div>
+    </div>
+
+    <script>
+        const productoSelect = document.getElementById('producto');
+        const cantidadInput = document.getElementById('cantidad');
+        const precioSpan = document.getElementById('precio');
+        const metodoPagoSelect = document.getElementById('metodoPago');
+        const nequiDetails = document.getElementById('nequiDetails');
+        const tarjetaDetails = document.getElementById('tarjetaDetails');
+
+        function calcularPrecio() {
+            const producto = productoSelect.value;
+            const cantidad = parseInt(cantidadInput.value) || 0;
+            let precioUnitario = 0;
+
+            switch (producto) {
+                case 'perro':
+                    precioUnitario = 6000;
+                    break;
+                case 'hamburguesa':
+                    precioUnitario = 12000;
+                    break;
+                case 'salchipapas':
+                    precioUnitario = 30000;
+                    break;
+            }
+
+            const precioTotal = precioUnitario * cantidad;
+            precioSpan.textContent = precioTotal.toFixed(2);
+        }
+
+        function togglePaymentDetails() {
+            const metodoPago = metodoPagoSelect.value;
+            nequiDetails.style.display = metodoPago === 'nequi' ? 'block' : 'none';
+            tarjetaDetails.style.display = metodoPago === 'tarjeta' ? 'block' : 'none';
+        }
+
+        productoSelect.addEventListener('change', calcularPrecio);
+        cantidadInput.addEventListener('input', calcularPrecio);
+        metodoPagoSelect.addEventListener('change', togglePaymentDetails);
+
+        // Initial check on page load
+        togglePaymentDetails();
+    </script>
+</body>
+
+
+
+</html>

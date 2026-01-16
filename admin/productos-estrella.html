@@ -1,0 +1,62 @@
+<h1>Gestión de Productos Estrella</h1>
+
+<button onclick="openAddModal()" class="add-product-button">Agregar producto</button>
+
+<table id="productosEstrellaTable" class="menu-table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Imagen</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<!-- MODAL AGREGAR -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <h3>Agregar Producto</h3>
+
+        <label>Nombre:</label>
+        <input id="nombre" type="text">
+
+        <label>Descripción:</label>
+        <input id="descripcion" type="text">
+
+        <label>Precio:</label>
+        <input id="precio" type="number">
+
+        <label>Imagen (URL o nombre):</label>
+        <input id="imagen" type="text">
+
+        <button onclick="addFeaturedProduct()">Guardar</button>
+        <button onclick="closeAddModal()">Cancelar</button>
+    </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Editar Producto</h3>
+
+        <input type="hidden" id="edit-index">
+
+        <label>Nombre:</label>
+        <input id="edit-nombre" type="text">
+
+        <label>Descripción:</label>
+        <input id="edit-descripcion" type="text">
+
+        <label>Precio:</label>
+        <input id="edit-precio" type="number">
+
+        <label>Imagen (URL o nombre):</label>
+        <input id="edit-imagen" type="text">
+
+        <button onclick="updateFeaturedProduct()">Actualizar</button>
+        <button onclick="closeEditModal()">Cancelar</button>
+    </div>
+</div>

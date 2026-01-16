@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Precios - Sonic Burger</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#" data-page="dashboard"><i class="fas fa-home"></i>Dashboard</a></li>
+                <li><a href="#" data-page="menu"><i class="fas fa-bars"></i>Menú</a></li>
+                <li><a href="#" data-page="precios"><i class="fas fa-dollar-sign"></i>Precios</a></li>
+                <li><a href="#" data-page="estrellas"><i class="fas fa-star"></i>Productos Estrella</a></li>
+                <li><a href="#" data-page="pedidos"><i class="fas fa-history"></i>Historial de Pedidos</a></li>
+                <li><a href="#" id="cerrar"><i class="fas fa-sign-out-alt"></i>Cerrar Sesión</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div id="content">
+                <h1>Gestión de Precios</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio Actual</th>
+                            <th>Nuevo Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hamburguesa Sonic</td>
+                            <td>12000</td>
+                            <td><input type="number" value="12000"></td>
+                            <td><button>Editar</button></td>
+                        </tr>
+                        <tr>
+                            <td>Perro Americano</td>
+                            <td>8000</td>
+                            <td><input type="number" value="8000"></td>
+                            <td><button>Editar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+</body>
+</html>

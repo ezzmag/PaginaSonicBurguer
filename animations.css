@@ -1,0 +1,73 @@
+/* animations.css */
+
+/* Fade in */
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.fade-in {
+  animation: fade-in 300ms ease-in-out;
+}
+
+/* Slide up */
+@keyframes slide-up {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slide-up 300ms ease-in-out;
+}
+
+/* Zoom hover */
+.zoom-hover {
+  transition: transform 200ms ease-in-out;
+}
+
+.zoom-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Fade in delay */
+.fade-in-delay {
+  animation: fade-in 500ms ease-in-out 200ms forwards;
+}
+
+/* Slide left */
+@keyframes slide-left {
+  0% {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-left {
+  animation: slide-left 300ms ease-in-out;
+}
+
+/* Slide right */
+@keyframes slide-right {
+  0% {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-right {
+  animation: slide-right 300ms ease-in-out;
+}

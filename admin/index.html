@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Sonic Burger</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <ul>
+            <li><a href="#" onclick="loadPage('dashboard')">Dashboard</a></li>
+            <li><a href="#" onclick="loadPage('menu')">Menú</a></li>
+            <li><a href="#" onclick="loadPage('precios')">Precios</a></li>
+            <li><a href="#" onclick="loadPage('estrellas')">Productos Estrella</a></li>
+            <li><a href="#" onclick="loadPage('pedidos')">Historial de Pedidos</a></li>
+            <li><a href="../index.html">Cerrar Sesión</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO CAMBIANTE -->
+    <main class="main-content" id="content-area">
+        <h1>Bienvenido al Panel Administrativo</h1>
+        <p>Seleccione una opción del menú lateral.</p>
+    </main>
+
+</div>
+
+<!-- SCRIPT GENERAL PARA CARGAR PÁGINAS -->
+<script>
+function loadPage(page) {
+    fetch(`partials/${page}.html`)
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById("content-area").innerHTML = html;
+
+            // === Cargar el JS correspondiente a cada página ===
+            if (page === "estrellas") {
+                loadScript("productos-estrella.js", () => {
+                    initProductosEstrella();
+                });
+            }
+
+            if (page === "precios") {
+                loadScript("precios.js", () => {
+                    initPrecios();
+                });
+            }
+
+            if (page === "menu") {
+                loadScript("menu.js", () => {
+                    initMenu();
+                });
+            }
+
+            if (page === "pedidos") {
+                loadScript("pedidos.js", () => {
+                    initPedidos();
+                });
+            }
+
+            if (page === "dashboard") {
+                loadScript("dashboard.js");
+            }
+        })
+        .catch(err => console.error("Error cargando página:", err));
+}
+
+function loadScript(src, callback) {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = callback;
+    document.body.appendChild(script);
+}
+</script>
+
+</body>
+</html>

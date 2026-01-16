@@ -1,0 +1,96 @@
+<link rel="stylesheet" href="pedidos.css">
+
+<div class="orders-header">
+    <h1>Historial de Pedidos</h1>
+
+    <div class="search-box">
+        <input type="text" class="search-input" placeholder="Buscar pedido o cliente...">
+    </div>
+
+    <div class="status-filter">
+        <select>
+            <option value="all">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En preparación">En preparación</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+        </select>
+    </div>
+</div>
+
+<!-- CONTENEDOR IMPORTANTE PARA QUE SE VEA BONITO -->
+<div class="orders-table-container">
+
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Pedido ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>#1234</td>
+                <td>Juan Pérez</td>
+                <td>2025-12-03</td>
+                <td>$100</td>
+                <td><span class="status-badge status-pendiente">Pendiente</span></td>
+                <td>
+                    <button class="btn-detail">Ver detalles</button>
+                    <button class="btn-status">Cambiar estado</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>#1235</td>
+                <td>María Gómez</td>
+                <td>2025-12-02</td>
+                <td>$200</td>
+                <td><span class="status-badge status-preparacion">En preparación</span></td>
+                <td>
+                    <button class="btn-detail">Ver detalles</button>
+                    <button class="btn-status">Cambiar estado</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>#1236</td>
+                <td>Carlos López</td>
+                <td>2025-12-01</td>
+                <td>$150</td>
+                <td><span class="status-badge status-entregado">Entregado</span></td>
+                <td>
+                    <button class="btn-detail">Ver detalles</button>
+                    <button class="btn-status">Cambiar estado</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>#1237</td>
+                <td>Ana Rodríguez</td>
+                <td>2025-11-30</td>
+                <td>$50</td>
+                <td><span class="status-badge status-cancelado">Cancelado</span></td>
+                <td>
+                    <button class="btn-detail">Ver detalles</button>
+                    <button class="btn-status">Cambiar estado</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="orderDetailModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Detalle del pedido</h2>
+        <p>Aquí se mostrará la información del pedido.</p>
+    </div>
+</div>
